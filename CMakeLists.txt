@@ -12,13 +12,25 @@ add_compile_options(-O3 -Wall -Wextra -fPIC)
 # 包含头文件路径
 include_directories(include)
 
+# 2. 定义库源文件
+set(PROFILER_SOURCES
+    # Core Profiling Engine
+    src/core/ProfilerContext.cpp
+    
+    # Serialization Layer (导出功能)
+    src/serialization/BinarySerializer.cpp
+    src/serialization/JsonSerializer.cpp
+    
+    # Deserialization Layer (导入功能)
+    src/parser/BinaryDeserializer.cpp
+    
+    # Output Layer (输出功能)
+    src/output/ConsoleLogger.cpp
+)
+
 # 2. 将库编译为动态库 (SHARED)
 # 在 Linux 下生成 libProfiler.so
-add_library(Profiler SHARED 
-    src/Profiler.cpp
-    src/ProfilerStorage.cpp
-    src/ProfilerParser.cpp
-)
+add_library(Profiler SHARED ${PROFILER_SOURCES})
 
 # 3. 自动遍历并编译所有例程
 # 寻找 examples 目录下所有的 .cpp 文件

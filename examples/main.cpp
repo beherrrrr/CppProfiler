@@ -1,4 +1,5 @@
 #include "Profiler.h"
+#include <iostream>
 #include <thread>
 #include <chrono>
 #include <vector>
@@ -77,15 +78,15 @@ int main() {
 
     // 测试点 1：只看顶层业务模块
     std::cout << "\n--- View Level 0 (Top Level Only) ---";
-    MyProfiler::ProfilerContext::GetInstance().PrintResult(0);
+    MyProfiler::getProfilerContext().printResult(0);
 
     // 测试点 2：看模块内部，但不看递归细节
     std::cout << "\n--- View Level 2 (Module Overview) ---";
-    MyProfiler::ProfilerContext::GetInstance().PrintResult(2);
+    MyProfiler::getProfilerContext().printResult(2);
 
     // 测试点 3：查看完整调用链路
     std::cout << "\n--- View Level Unlimited (Full Trace) ---";
-    MyProfiler::ProfilerContext::GetInstance().PrintResult();
+    MyProfiler::getProfilerContext().printResult();
 
     return 0;
 }

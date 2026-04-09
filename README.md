@@ -102,4 +102,3 @@ All examples in the `examples/` directory will be automatically compiled.
 Designed for performance-critical environments like autonomous driving or high-frequency trading. By minimizing the "Observer Effect" through binary I/O and RAII timing, it provides ground-truth insights into your system's behavior.
 
 专为自动驾驶或高频交易等性能敏感环境设计。通过二进制 I/O 和 RAII 计时将“观察者效应”降至最低，为您的系统行为提供最真实的数据洞察。
-```

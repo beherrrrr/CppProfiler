@@ -1,4 +1,5 @@
 #include "Profiler.h"
+#include <iostream>
 #include <thread>
 #include <chrono>
 #include <random>
@@ -61,10 +62,10 @@ int main() {
     }
 
     // 1. 在控制台打印，确认逻辑占比
-    MyProfiler::ProfilerContext::GetInstance().PrintResult();
+    MyProfiler::getProfilerContext().printResult();
 
     // 2. 导出 JSON，用于 Chrome Tracing 可视化
-    MyProfiler::ProfilerContext::GetInstance().ExportJson("trace_result.json");
+    MyProfiler::exportProfileJson("trace_result.json");
 
     return 0;
 }
